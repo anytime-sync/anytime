@@ -13,7 +13,7 @@ Rules for every run:
 
 ## Standing facts
 
-- Release gate: Aaron approves every merge and deployment. Runs never merge, never push to main and never touch production data, mail, schedules, credentials or paid services.
+- Release gate: on 2026-12-10 Aaron gave standing approval for runs to merge LOW-RISK pull requests themselves (copy, content, styling, presentational changes, static assets, docs, tests) once CI and local checks pass, at most 2 per run, each followed by a production check and an immediate revert if it breaks. Everything else still needs Aaron's explicit approval: auth, payments and tiers, database and SQL, API and cron routes, email, user-data writes, dependencies, CI and config. Runs never push directly to main and never touch production data, mail, schedules, credentials or paid services. The exact test is in the scheduled task's MERGE AUTHORITY section; this overrides the 'explicit approval for every merge' wording in docs/OPERATIONS.md for the low-risk class only.
 - Existing draft pull requests were opened by earlier Codex sessions. Do not push to those branches; review them and report a verdict.
 - `docs/OPERATIONS.md` refers to `/workspace/.cloud-setup/activate.sh`. That path belongs to the earlier Codex environment and does not exist in Claude runs; use the repository's own install and check commands instead and record any check that cannot run.
 - Queue limit: while more than 4 pull requests are open, a run reviews the queue and starts no new feature branch.
